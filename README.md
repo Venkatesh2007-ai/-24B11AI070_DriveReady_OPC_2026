@@ -26,8 +26,15 @@ This repository contains the practical assignments and code developed during the
 ├── Day-6/
 │   ├── task.py             # Multi-Agent StateGraph & Intent-Based Routing
 │   └── README.md           # Day 6 learnings and documentation
-├── .env.example
-├── .gitignore
+├── Day-7/
+│   ├── data/               # JSON datasets (menu, customers, orders, knowledge)
+│   ├── tests/              # Automated pytest suite
+│   ├── .gitignore
+│   ├── README.md           # Day 7 learnings and documentation
+│   ├── app.py              # Streamlit Web UI & CLI entrypoint
+│   ├── graph.py            # LangGraph StateGraph & sub-agent orchestration
+│   ├── requirements.txt    # Day 7 dependencies
+│   └── tools.py            # Pydantic schemas, JSON store & @tool functions
 └── README.md
 ```
 
@@ -43,6 +50,7 @@ This repository contains the practical assignments and code developed during the
 | **[Day 4](Day-4/README.md)** | Tool Calling, Structured Outputs & Tracing | LangChain, Groq Cloud, `openai/gpt-oss-20b`, Pydantic, gspread | • Pydantic `RestaurantOrder` schema validation<br>• Structured output parsing from messy text<br>• Google Sheets integration & `@tool` decorators<br>• Tool description sensitivity & trace count metrics | [`Day-4/task.py`](Day-4/task.py) |
 | **[Day 5](Day-5/README.md)** | RAG, ChromaDB & State Checkpointing | LangChain, Groq Cloud, `openai/gpt-oss-20b`, ChromaDB, HuggingFace, LangGraph | • 15 restaurant business facts chunked into Chroma vector store<br>• Dense embeddings (`all-MiniLM-L6-v2`)<br>• RAG retrieval tool (`search_business_knowledge`)<br>• LangGraph `InMemorySaver` thread isolation | [`Day-5/task.py`](Day-5/task.py) |
 | **[Day 6](Day-6/README.md)** | Multi-Agent Orchestration & Intent Routing | LangChain, LangGraph, `openai/gpt-oss-20b`, Pydantic | • LangGraph `StateGraph` workflow<br>• Intent-based conditional routing (`order`/`faq`/`other`)<br>• Specialized sub-agents (`faq_agent`, `order_agent`)<br>• Node-level state streaming & observability | [`Day-6/task.py`](Day-6/task.py) |
+| **[Day 7](Day-7/README.md)** | Modular Full-Stack Agent App & Testing | LangChain, LangGraph, Streamlit, Pydantic, Pytest | • Modularized `tools.py`, `graph.py`, `app.py`<br>• Local JSON persistence (`data/`)<br>• Streamlit chat UI & CLI mode<br>• Automated unit & graph tests (`tests/`) | [`Day-7/app.py`](Day-7/app.py) |
 
 ---
 
@@ -84,6 +92,12 @@ This repository contains the practical assignments and code developed during the
 - Domain delegation to dedicated sub-agents (`faq_agent` for menu/queries, `order_agent` for booking & food orders).
 - Real-time graph node streaming and multi-turn state execution.
 
+### [Day 7: Modular Balu Restaurant AI Application](Day-7/README.md)
+- Clean separation of concerns across `tools.py`, `graph.py`, and `app.py`.
+- File-backed local JSON datastore (`data/menu.json`, `customers.json`, `orders.json`, `knowledge.json`).
+- Interactive Streamlit web interface with menu sidebar and session management, plus CLI fallback.
+- Automated `pytest` suite (`Day-7/tests/`) verifying tools, schema validation, and LangGraph routing.
+
 ---
 
 ## ⚙️ Setup & Execution
@@ -100,11 +114,7 @@ This repository contains the practical assignments and code developed during the
    ```
 
 3. **Configure API Keys:**
-   - Copy `.env.example` to `.env`:
-     ```bash
-     cp .env.example .env
-     ```
-   - Add your API keys:
+   - Create a `.env` file (or set environment variables) with your API keys:
      ```env
      GROQ_API_KEY=gsk_your_groq_key_here
      GOOGLE_API_KEY=AIzaSy_your_google_key_here
@@ -118,4 +128,6 @@ This repository contains the practical assignments and code developed during the
    python Day-4/task.py
    python Day-5/task.py
    python Day-6/task.py
+   streamlit run Day-7/app.py
+   pytest Day-7/tests -v
    ```

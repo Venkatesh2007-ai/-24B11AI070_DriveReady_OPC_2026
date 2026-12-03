@@ -1,0 +1,34 @@
+[
+  {
+    "id": "ORD001",
+    "customer_id": "C001",
+    "customer_name": "Ravi Kumar",
+    "table_number": "Table 3",
+    "item_name": "biryani",
+    "quantity": 2,
+    "order_date": "2026-11-26",
+    "delivery_date": "2026-12-05",
+    "status": "Preparing",
+    "price": 600.0,
+    "advance": 100.0,
+    "spice_level": "Medium",
+    "special_instructions": "Medium spice, extra raita",
+    "notes": "Chicken dum biryani"
+  },
+  {
+    "id": "ORD002",
+    "customer_id": "WALKIN",
+    "customer_name": "Walk-in Guest",
+    "table_number": "Table 4",
+    "item_name": "biryani",
+    "quantity": 1,
+    "order_date": "2026-12-02",
+    "delivery_date": "2026-12-02",
+    "status": "Preparing",
+    "price": 300.0,
+    "advance": 0.0,
+    "spice_level": "Medium",
+    "special_instructions": "Standard preparation",
+    "notes": "Placed via AI Waiter (Hyderabadi Chicken Dum Biryani)"
+  }
+]
